@@ -1,0 +1,14 @@
+# 데이터 (용량이 커서 GitHub에 올리지 않음)
+data/raw/*
+!data/raw/.gitkeep
+data/*.duckdb
+data/*.duckdb.wal
+
+# 가상환경 / 캐시
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

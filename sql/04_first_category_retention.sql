@@ -1,0 +1,27 @@
+-- ============================================================
+-- Q4. 첫 구매를 Sport로 한 고객은 다시 돌아오나?
+-- ============================================================
+-- 이 프로젝트에서 가장 어렵고, 면접에서 가장 좋은 이야깃거리가 되는 쿼리예요.
+--
+-- 목표 결과 (예시):
+--   first_category | customers | repurchase_30d | repurchase_60d | repurchase_90d
+--   Sport          | ...       | 0.21           | 0.30           | 0.37
+--   Ladieswear     | ...       | ...            | ...            | ...
+--
+-- 단계 힌트:
+--   1) first_purchase CTE: 고객별 첫 구매일
+--        MIN(t_dat) AS first_date  (customer_id별)
+--   2) first_category CTE: 첫 구매일에 가장 많이 산 카테고리
+--        첫 구매일 거래만 남기고 → 카테고리별 개수 →
+--        ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY 개수 DESC) = 1
+--   3) next_purchase CTE: 첫 구매일 "이후" 가장 빠른 구매일
+--        t_dat > first_date 인 것 중 MIN(t_dat)
+--   4) 재구매 여부: next_date - first_date <= 30 이면 1
+--   5) first_category별로 AVG() → 재구매율
+--
+-- ⚠ 공정한 비교를 위해:
+--   데이터는 2020-09-22에 끝나요. 2020-08에 처음 산 고객은 90일을 지켜볼 수 없죠.
+--   → first_date <= DATE '2020-06-24' 인 고객만 남기세요 (끝 날짜 - 90일).
+-- ============================================================
+
+-- 여기에 작성하세요

@@ -1,0 +1,13 @@
+name: hm-analysis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pandas
+  - matplotlib
+  - seaborn
+  - scipy
+  - ipykernel
+  - pip
+  - pip:
+      - duckdb
