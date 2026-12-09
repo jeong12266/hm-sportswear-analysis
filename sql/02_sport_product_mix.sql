@@ -33,6 +33,7 @@ WITH by_type AS (
 SELECT
     product_type_name,
     items_sold,
+    revenue,
     ROUND(revenue, 2) AS revenue_rounded,
     ROUND(revenue / SUM(revenue) OVER (), 4) AS revenue_share,
     ROUND(SUM(revenue) OVER (ORDER BY revenue DESC) / SUM(revenue) OVER (), 4) AS cumulative_share
