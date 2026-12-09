@@ -21,5 +21,20 @@
 --
 -- 막히면 VS Code의 Claude에게 "내 쿼리 리뷰해줘"라고 물어보세요.
 -- ============================================================
-
--- 여기에 작성하세요
+WITH by_type AS (
+    SELECT a.product_type_name,
+        COUNT(*) AS items_sold,
+        SUM(t.price) AS revenue
+    FROM articles as a
+    JOIN transactions as t ON a.article_id = t.article_id
+    WHERE a.index_group_name = 'Sport'
+    GROUP BY a.product_type_name
+)
+SELECT
+    product_type_name,
+    items_sold,
+    ROUND(revenue, 2) AS revenue_rounded,
+    ROUND(revenue / SUM(revenue) OVER (), 4) AS revenue_share,
+    ROUND(SUM(revenue) OVER (ORDER BY revenue DESC) / SUM(revenue) OVER (), 4) AS cumulative_share
+FROM by_type
+ORDER BY revenue DESC;
