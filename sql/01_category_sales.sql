@@ -8,7 +8,6 @@
 --
 -- 실행: python src/run_sql.py sql/01_category_sales.sql
 -- ============================================================
-
 WITH monthly AS (
     -- 1단계: 월 x 카테고리별 매출과 판매 수량
     SELECT
