@@ -23,5 +23,19 @@
 --     힌트: FLOOR(age / 10) * 10 AS age_group
 --   * 객단가 차이가 통계적으로 의미 있는지는 Python에서 t-test로 확인 (노트북에서)
 -- ============================================================
-
--- 여기에 작성하세요
+WITH customer_level AS (
+    SELECT t.customer_id,
+            COUNT(DISTINCT t_dat) AS n_orders,
+            SUM(t.price) AS revenue,
+            MAX(CASE WHEN index_group_name='Sport' THEN 1 ELSE 0 END) AS is_sport_buyer
+    FROM articles as a JOIN transactions as t ON a.article_id = t.article_id
+    GROUP BY t.customer_id
+    )
+SELECT is_sport_buyer,
+    COUNT(*) AS customers,
+    AVG(c.age) AS avg_age,
+    AVG(CASE WHEN club_member_status = 'ACTIVE' THEN 1 ELSE 0 END) AS club_active_ratio,
+    AVG(n_orders) AS avg_orders,
+    AVG(revenue / n_orders) AS avg_order_value
+FROM customers as c JOIN customer_level as lvl ON c.customer_id = lvl.customer_id
+GROUP BY is_sport_buyer
