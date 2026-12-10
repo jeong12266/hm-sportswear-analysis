@@ -19,5 +19,32 @@
 --   * 카테고리 대신 product_type_name으로 바꾸면
 --     "레깅스를 산 사람은 스포츠 브라도 같이 산다" 같은 구체적 인사이트가 나와요.
 -- ============================================================
-
--- 여기에 작성하세요
+WITH sport_orders AS(
+    SELECT t.customer_id,
+            t.t_dat
+    FROM transactions AS t JOIN articles AS a ON t.article_id = a.article_id
+    WHERE a.index_group_name ='Sport'
+    GROUP BY t.customer_id,t.t_dat
+),
+other_items AS(
+    SELECT t.customer_id,
+            t.t_dat,
+            a.index_group_name
+    FROM sport_orders AS so 
+    JOIN transactions AS t ON so.customer_id = t.customer_id AND so.t_dat = t.t_dat
+    JOIN articles AS a ON t.article_id = a.article_id
+    WHERE a.index_group_name != 'Sport'
+    GROUP BY t.customer_id, t.t_dat, a.index_group_name
+),
+result AS(
+    SELECT oi.index_group_name AS other_category,
+            COUNT(*) AS orders_with_sport,
+            COUNT(*) / (SELECT COUNT(*) FROM sport_orders) AS share
+    FROM other_items AS oi
+    GROUP BY oi.index_group_name
+    UNION ALL
+    SELECT '(none)',
+            (SELECT COUNT(*) FROM sport_orders) - (SELECT COUNT(DISTINCT(customer_id,t_dat)) FROM other_items),
+            ((SELECT COUNT(*) FROM sport_orders) - (SELECT COUNT(DISTINCT(customer_id,t_dat)) FROM other_items)) / (SELECT COUNT(*) FROM sport_orders)
+)
+SELECT * FROM result ORDER BY orders_with_sport DESC
