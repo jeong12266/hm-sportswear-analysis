@@ -24,4 +24,44 @@
 --   → first_date <= DATE '2020-06-24' 인 고객만 남기세요 (끝 날짜 - 90일).
 -- ============================================================
 
--- 여기에 작성하세요
+WITH first_purchase AS(
+    SELECT customer_id, 
+            MIN(t_dat) AS first_date
+    FROM transactions
+    GROUP BY customer_id
+),
+first_category_rank AS(
+    SELECT fp.customer_id, 
+        a.index_group_name, 
+        COUNT(*) AS num, 
+        ROW_NUMBER() OVER (PARTITION BY fp.customer_id ORDER BY COUNT(*) DESC, SUM(t.price) DESC, a.index_group_name) AS rn         
+                                                            -- 동점처리기준(개수 -> 매출 -> 알파벳순) : Sport에 불리할 수 있지만 결론에 영향이 없음
+    FROM transactions as t 
+    JOIN first_purchase as fp ON t.customer_id = fp.customer_id AND t.t_dat = fp.first_date
+    JOIN articles as a ON a.article_id = t.article_id
+    GROUP BY fp.customer_id, a.index_group_name
+),
+next_purchase AS (
+    SELECT t.customer_id,
+            MIN(t_dat) AS next_date
+    FROM transactions AS t
+    JOIN first_purchase AS fp ON t.customer_id = fp.customer_id
+    WHERE fp.first_date < t_dat     -- 같은 날 구매는 재구매가 아님
+    GROUP BY t.customer_id
+),
+customer_journey AS (
+    SELECT fp.customer_id, fcr.index_group_name, fp.first_date, np.next_date
+    FROM first_purchase as fp
+    JOIN first_category_rank as fcr ON fp.customer_id = fcr.customer_id
+    LEFT JOIN next_purchase as np ON np.customer_id = fp.customer_id
+    WHERE rn = 1
+)
+SELECT index_group_name AS first_category,
+        COUNT(*) AS customers,
+        AVG(CASE WHEN next_date - first_date <= 30 THEN 1 ELSE 0 END) AS repurchase_30d,        -- NULL도 재구매에서 0으로 처리
+        AVG(CASE WHEN next_date - first_date <= 60 THEN 1 ELSE 0 END) AS repurchase_60d,
+        AVG(CASE WHEN next_date - first_date <= 90 THEN 1 ELSE 0 END) AS repurchase_90d
+FROM customer_journey
+WHERE first_date <= DATE '2020-06-24'                -- 이 날짜 이후 구매 고객은 90일을 다 지켜볼 수 없음 / 버리는 데이터 존재가 한계
+GROUP BY first_category
+ORDER BY customers
