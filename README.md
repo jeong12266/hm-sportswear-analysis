@@ -1,7 +1,7 @@
 # H&M 스포츠웨어 카테고리 분석
 
 > **"H&M은 Sport에 더 투자해야 하는가?"**
-- 대략적인 추정으로 Sport 구매자의 1명 가치 약 13% 높음
+- 대략적인 추정으로 Sport 구매자의 1명 가치 약 15% 높음
 - Sport 주문의 65%는 다른 카테고리와 함께 구매했기 때문에 다른 카테고리와 함께 파는 방식으로 투자하는게 좋아보임
 
 > H&M의 2년치 실거래 데이터(약 3,100만 건)로 Sport 카테고리의 성장성과 고객 가치를 분석하고, 상품·마케팅 전략을 제안합니다.
@@ -36,8 +36,9 @@
 - **SQL (DuckDB)**: 집계, CTE, 윈도우 함수, 코호트 분석
 - **Python**: pandas, matplotlib, scipy, statsmodels(통계 검정)
 - **대시보드**: Tableau Public
-https://public.tableau.com/app/profile/myeonggeun.jeong/viz/HMSport/Dashboard
+[Tableau Public 대시보드 보기](https://public.tableau.com/app/profile/myeonggeun.jeong/viz/HMSport/Dashboard)
 ![tableau Public](reports/figures/dashboard.png)
+
 ## 5. 폴더 구조
 
 ```
@@ -75,15 +76,14 @@ python src/run_sql.py sql/01_category_sales.sql
 ```
 
 ## 7. 결과 요약
-(고객 10% 샘플 기준)
 
-> Q1. Sport 카테고리 2020년 1월~8월 매출비중이 전년 대비 +0.9%p
+> Q1. Sport 카테고리 2020년 1월~8월 매출비중이 전년 대비 +1.0%p
 
 > Q2. Sport 카테고리의 제품 중 상위 7개 유형이 Sport 매출의 83% 차지 그리고 레깅스,스포츠 브라가 매출의 50% 차지
 
 > Q3. Sport 구매자의 객단가가 22% 높음(통계적으로 유의)
 
-> Q4. Sport 위주 고객 재구매율이 나머지 고객 대비 -3.1%p이고 곁들여 산 고객은 차이 없음
+> Q4. Sport 위주 고객 재구매율이 나머지 고객 대비 -3.0%p이고 곁들여 산 고객은 차이 없음
 
 > Q5. Sport 주문의 65%가 다른 카테고리와 함께 구매
 
@@ -104,7 +104,6 @@ python src/run_sql.py sql/01_category_sales.sql
 - 가격(`price`)은 원화나 달러가 아니라 정규화된 값이라 절대 금액은 알 수 없고, 비중과 추이 비교만 가능
 - 첫 달(2018-09)과 마지막 달(2020-09)은 일부 기간만 들어 있음
 - 상관관계와 인과관계는 다릅니다. / Sport 고객이 원래 구매력이 높은 사람들일 수 있어서, 무조건 투자하는게 좋은 것은 아님
-- 샘플 DB(고객 10%) 결과라서 전체 데이터에서는 숫자가 조금 달라질 수 있음
 - 같은 고객 + 같은 날 = 주문 1건으로 같은 날 매장과 온라인에 따로 산 것도 하나로 묶임
-- 고객 가치 13%는 대략적인 추정
+- 고객 가치 15%는 대략적인 추정
 
