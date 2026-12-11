@@ -35,8 +35,9 @@
 
 - **SQL (DuckDB)**: 집계, CTE, 윈도우 함수, 코호트 분석
 - **Python**: pandas, matplotlib, scipy, statsmodels(통계 검정)
-- **대시보드**: Tableau Public 또는 Power BI (예정)
-
+- **대시보드**: Tableau Public
+https://public.tableau.com/app/profile/myeonggeun.jeong/viz/HMSport/Dashboard
+![tableau Public](reports/figures/dashboard.png)
 ## 5. 폴더 구조
 
 ```
