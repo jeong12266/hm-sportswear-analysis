@@ -25,9 +25,9 @@ WITH monthly AS (
 SELECT
     month,
     category,
-    ROUND(revenue, 2)                                              AS revenue,
+    ROUND(revenue, 2) AS revenue,
     items_sold,
-    ROUND(revenue / SUM(revenue) OVER (PARTITION BY month), 4)     AS revenue_share
+    ROUND(revenue / SUM(revenue) OVER (PARTITION BY month), 4) AS revenue_share
 FROM monthly
 ORDER BY month, category;
 
