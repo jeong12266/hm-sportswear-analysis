@@ -107,7 +107,7 @@ python src/run_sql.py sql/01_category_sales.sql
 
 ![Sport 상품 유형 파레토 차트](reports/figures/02_sport_product_mix.png)
 ![첫구매 주요 카테고리별 재구매율](reports/figures/04_first_category_retention.png)
-![Sport 주문의 65%가 다른 카테고리와 함께](reports/figures/05_cross_sell.png)
+![카테고리별 함께 구매 비율, Sport는 5개 중 두 번째](reports/figures/05_mixed_share.png)
 
 ## 8. 인사이트와 제안
 
