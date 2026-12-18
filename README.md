@@ -97,7 +97,10 @@ python src/run_sql.py sql/01_category_sales.sql
 > - 곁들임 고객의 재구매율이 더 높은 것은 Sport보다 카테고리 수와 관련이 있는 것으로 보임
 > - 따라서 재구매율은 Sport에 더 투자해야 할 근거가 안 됨
 
-> Q5. Sport 주문의 65%가 다른 카테고리와 함께 구매
+> Q5. Sport 주문의 65%가 다른 카테고리와 함께 구매함
+> - Divided는 68%로 더 높고 Menswear와 Baby/Children 카테고리도 50% 이상임 
+> - 함께 구매하는 것은 Sport만의 특징이라고 할 수 없음
+> - 따라서 함께 구매하는 것이 Sport에 더 투자해야 할 근거가 안 됨
 
 ![Sport 상품 유형 파레토 차트](reports/figures/02_sport_product_mix.png)
 ![첫구매 주요 카테고리별 재구매율](reports/figures/04_first_category_retention.png)
