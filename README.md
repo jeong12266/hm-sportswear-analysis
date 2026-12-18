@@ -1,11 +1,11 @@
 # H&M 스포츠웨어 카테고리 분석
 
 > **"H&M은 Sport에 더 투자해야 하는가?"**
-- Sport 매출 비중 전년도 같은 기간 대비 +0.95%p (3.80% -> 4.75%)
+- 2020년 1~8월, 5개 카테고리 중 Sport만 전년 같은 기간 대비 성장 (+10%, 전체 -12%) / 매출 비중 +0.95%p (3.80% -> 4.75%)
 - Sport 구매자의 객단가 차이는 투자의 근거가 되지 못함 (상품 수를 맞추면 -7 ~ +4%)
 - Sport 구매자의 재구매율도 투자의 근거가 되지 못함 (카테고리 수를 맞추면 -1.7%p)
 - 다른 카테고리와 함께 구매(65%)도 투자의 근거가 되지 못함 (Divided가 68%로 더 높음)
-- 성장은 했지만 Sport에 더 투자하기에는 근거가 부족함 -> 전면 투자 보류, 작은 테스트로 먼저 검증
+- 성장은 했지만 Sport에 더 투자하기에는 근거가 부족함 -> **전면 투자 보류, 작은 테스트로 먼저 검증**
 
 > H&M의 2년치 실거래 데이터(약 3,100만 건)로 Sport 카테고리의 성장성과 고객 가치를 분석하고, 상품·마케팅 전략을 제안합니다.
 
@@ -38,9 +38,7 @@
 
 - **SQL (DuckDB)**: 집계, CTE, 윈도우 함수, 코호트 분석
 - **Python**: pandas, matplotlib, scipy, statsmodels(통계 검정)
-- **대시보드**: Tableau Public
-[Tableau Public 대시보드 보기](https://public.tableau.com/app/profile/myeonggeun.jeong/viz/HMSport/Dashboard)
-![tableau Public](reports/figures/dashboard.png)
+- **대시보드**: Tableau Public ([대시보드 보기](https://public.tableau.com/app/profile/myeonggeun.jeong/viz/HMSport/Dashboard))
 
 ## 5. 폴더 구조
 
@@ -80,13 +78,19 @@ python src/run_sql.py sql/01_category_sales.sql
 
 ## 7. 결과 요약
 
+![Tableau 대시보드](reports/figures/dashboard.png)
+
 > Q1. 2020년 1~8월, 전년 같은 기간 대비 5개 카테고리 중 Sport만 유일하게 성장함(+10%, 전체 -12%)
 > - Sport 매출 비중은 +0.95%p(3.80% -> 4.75%)
 > - 코로나 초기(4~5월)에는 뚜렷한 효과 없음
-> - 성장은 7~8월에 몰려있음 (늘어난 금액의 77%)
+> - 성장은 7~8월에 몰려 있음 (늘어난 금액의 77%)
 > - 성장이 지속될지에 대한 검증 필요
 
-> Q2. Sport 카테고리의 제품 중 상위 7개 유형이 Sport 매출의 83% 차지 그리고 레깅스,스포츠 브라가 매출의 50% 차지
+> Q2. Sport 매출은 여성 제품과 일부 상품 유형에 몰려 있음
+> - 여성 섹션(Ladies H&M Sport)이 Sport 매출의 94%
+> - 상위 7개 유형이 Sport 매출의 83%, 그중 레깅스·스포츠 브라 두 유형이 50%
+
+![Sport 상품 유형 파레토 차트](reports/figures/02_sport_product_mix.png)
 
 > Q3. Sport 구매자가 비구매자보다 객단가 22% 더 높음
 > - Sport 구매자는 비구매자보다 주문당 상품 수가 더 많음(4.05개 vs 3.34개 +21%)
@@ -94,19 +98,19 @@ python src/run_sql.py sql/01_category_sales.sql
 > - Divided 구매자의 객단가도 비구매자보다 24% 더 높음을 확인
 > - 따라서 객단가 차이는 Sport에 더 투자해야 할 근거가 안 됨
 
-> Q4. Sport 위주 고객 90일 재구매율이 나머지 고객 대비 -3.0%p
+> Q4. Sport 위주 고객(첫날 가장 많이 산 카테고리가 Sport)의 90일 재구매율이 나머지 고객 대비 -3.0%p
 > - 첫날 Sport를 곁들여서 산 고객은 Sport를 안 산 고객보다 90일 재구매율 +3.0%p
 > - 첫날 두 개 이상의 카테고리를 산 고객 중 Sport가 있는 고객의 90일 재구매율은 없는 고객보다 -1.7%p
 > - 곁들임 고객의 재구매율이 더 높은 것은 Sport보다 카테고리 수와 관련이 있는 것으로 보임
 > - 따라서 재구매율은 Sport에 더 투자해야 할 근거가 안 됨
 
+![첫구매 주요 카테고리별 재구매율](reports/figures/04_first_category_retention.png)
+
 > Q5. Sport 주문의 65%가 다른 카테고리와 함께 구매함
-> - Divided는 68%로 더 높고 Menswear와 Baby/Children 카테고리도 50% 이상임 
+> - Divided는 68%로 더 높고 Menswear와 Baby/Children 카테고리도 50% 이상임
 > - 함께 구매하는 것은 Sport만의 특징이라고 할 수 없음
 > - 따라서 함께 구매하는 것이 Sport에 더 투자해야 할 근거가 안 됨
 
-![Sport 상품 유형 파레토 차트](reports/figures/02_sport_product_mix.png)
-![첫구매 주요 카테고리별 재구매율](reports/figures/04_first_category_retention.png)
 ![카테고리별 함께 구매 비율, Sport는 5개 중 두 번째](reports/figures/05_mixed_share.png)
 
 ## 8. 인사이트와 제안
